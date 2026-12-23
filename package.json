@@ -1,0 +1,27 @@
+{
+  "name": "zentao-mcp",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "check": "tsc --noEmit",
+    "build": "pnpm check && esbuild src/index.ts --bundle --platform=node --target=node22 --format=cjs --outfile=dist/zentao.cjs && esbuild src/offline.ts --bundle --platform=node --target=node22 --format=cjs --outfile=dist/import.cjs",
+    "test": "pnpm build && node --test test/*.test.mjs",
+    "start": "node dist/zentao.cjs",
+    "doctor": "node dist/zentao.cjs doctor"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.26.0",
+    "@zone-eu/mailsplit": "^5.4.32",
+    "htmlparser2": "^10.0.0",
+    "zod": "^4.3.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "esbuild": "^0.27.0",
+    "typescript": "~5.9.3"
+  }
+}
